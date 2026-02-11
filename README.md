@@ -47,6 +47,32 @@ Load Diffusion Model (with Name)
 このフォルダを `ComfyUI/custom_nodes/` ディレクトリに配置するだけです。
 ComfyUIを再起動すると、ノードが自動的に読み込まれます。
 
+### 開発者向け：Gitフックのセットアップ
+
+このプロジェクトに貢献する場合、コミット前にセンシティブ情報をチェックするGitフックを設定することをお勧めします。
+
+**方法1: セットアップスクリプトを使用（推奨）**
+```bash
+# Windowsの場合
+setup-git-hooks.bat
+
+# Linux/Macの場合
+chmod +x .git-hooks/pre-commit
+chmod +x .git-hooks/pre-commit.py
+git config core.hooksPath .git-hooks
+```
+
+**方法2: 手動設定**
+```bash
+git config core.hooksPath .git-hooks
+```
+
+フックが正しく設定されると、コミット時に以下のチェックが自動実行されます：
+- APIキー、パスワード、トークンなどのセンシティブ情報の検出
+- 除外すべきファイル（`__pycache__`、`.env`など）の検出
+
+詳細は[PRE_COMMIT_CHECKLIST.md](PRE_COMMIT_CHECKLIST.md)を参照してください。
+
 ## 互換性
 
 - ComfyUI の最新バージョンに対応

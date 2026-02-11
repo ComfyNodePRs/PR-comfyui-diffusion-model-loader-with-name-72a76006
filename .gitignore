@@ -53,6 +53,3 @@ config.local.*
 *.tmp
 *.bak
 *.orig
-
-# Git hooks (contain pattern definitions that trigger false positives)
-.git-hooks/
