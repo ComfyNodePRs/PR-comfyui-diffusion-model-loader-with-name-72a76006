@@ -1,0 +1,2 @@
+This is a test file for pre-commit hook testing.
+No sensitive information here.
